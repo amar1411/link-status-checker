@@ -1,0 +1,14 @@
+Link Status Checker v2 - Made by Amar
+
+Install:
+1. Chrome mein chrome://extensions kholo
+2. Developer mode ON karo
+3. Purana version hata ke "Load unpacked" dabao aur ye folder select karo (ya Reload dabao)
+4. Toolbar mein extension icon dabao, dashboard khul jayega
+
+Use:
+- YouTube / Shorts links paste karo ya "Import Excel / CSV" se lo (max 1000 links ek baar mein)
+- "Start checking" dabao - ek baar mein 10 links check hote hain (Links at a time se change kar sakte ho)
+- Video sach mein chal rahi hai (same video, time aage badh raha hai) = Working
+- Video nahi chal rahi / removed / private / redirect = Down
+- Export Excel se result nikalo
