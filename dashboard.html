@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link Status Checker</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Link Status Checker</h1>
+        <p>Opens every YouTube link and checks whether the video is playing or down</p>
+      </div>
+    </div>
+    <div class="credit">
+      <strong>Made by Amar</strong>
+      
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel input">
+      <h2>Links</h2>
+      <textarea id="links" spellcheck="false" placeholder="Paste YouTube links here, one per line"></textarea>
+      <div class="row between">
+        <span class="count"><b id="countNum">0</b> / 1000 links</span>
+        <div class="row">
+          <button id="addBtn" class="btn primary">Add links</button>
+          <label class="btn" for="file">Import Excel / CSV</label>
+          <input id="file" type="file" accept=".xlsx,.csv,.txt" hidden>
+        </div>
+      </div>
+      <p id="msg" class="msg" role="status"></p>
+
+      <div class="settings">
+        <label>Links at a time
+          <select id="conc">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option>
+          </select>
+        </label>
+        <label>Wait per link
+          <select id="wait">
+            <option value="10">10 sec</option>
+            <option value="15">15 sec</option>
+            <option value="25" selected>25 sec</option>
+            <option value="40">40 sec</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row controls">
+        <button id="startBtn" class="btn go">Start checking</button>
+        <button id="pauseBtn" class="btn" disabled>Pause</button>
+        <button id="stopBtn" class="btn" disabled>Stop</button>
+      </div>
+      <div class="row controls">
+        <button id="recheckBtn" class="btn">Re-check down links</button>
+        <button id="clearBtn" class="btn danger">Clear all</button>
+      </div>
+
+      <p class="note">Only YouTube / Shorts links are checked. A link is "Working" only if the video really plays; otherwise it is "Down". Small muted windows open while checking (10 at a time) - they come to the front while checking, keep them open until it finishes.</p>
+    </aside>
+
+    <section class="panel results">
+      <div class="stats">
+        <div class="stat"><span>Total</span><b id="sTotal">0</b></div>
+        <div class="stat"><span>Checked</span><b id="sDone">0</b></div>
+        <div class="stat ok"><span>Working</span><b id="sOk">0</b></div>
+        <div class="stat bad"><span>Down</span><b id="sBad">0</b></div>
+        </div>
+      <div class="bar" aria-hidden="true"><i id="bOk"></i><i id="bBad"></i></div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips">
+          <button data-f="all" class="chip on">All</button>
+          <button data-f="working" class="chip">Working</button>
+          <button data-f="down" class="chip">Down</button>
+          <button data-f="pending" class="chip">Pending</button>
+        </div>
+        <div class="row">
+          <select id="exportSel" aria-label="Rows to export">
+            <option value="all">Export: all rows</option>
+            <option value="working">Export: working only</option>
+            <option value="down">Export: down only</option>
+            <option value="pending">Export: not checked</option>
+          </select>
+          <button id="exportBtn" class="btn primary">Export Excel</button>
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th class="n">S.No</th><th>Link</th><th>Status</th><th>Reason</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty">No links yet. Paste links or import an Excel file to begin.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="jszip.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
